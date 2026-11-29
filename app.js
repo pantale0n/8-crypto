@@ -16,10 +16,20 @@ function joinArrToString(outArr) {
 function shifrator (inPass) {
     let pass = splitString(inPass);
     let arr = reverseArr(pass);
-    if (arr === pass) {
-        return joinArrToString(arr); 
-    };
+    return joinArrToString(arr); 
 
 }
 
-console.log(shifrator(crypto));
+function checkPassword(pass, cryptopass) {
+    let rev = splitString(cryptopass);
+    let uprev = reverseArr(rev);
+    let fin = joinArrToString(uprev);
+    return pass === fin;
+}
+
+let res1 = shifrator(crypto);
+console.log(res1);
+
+let res2 = checkPassword(crypto, res1)
+
+console.log(res2);
